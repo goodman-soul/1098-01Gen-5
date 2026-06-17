@@ -1,4 +1,4 @@
-import { Heart, Trash2, ShoppingCart, Scale } from 'lucide-react';
+import { Heart, Trash2, Scale } from 'lucide-react';
 import { Product } from '@/types';
 import { useAppStore } from '@/store/useAppStore';
 import { useNavigate } from 'react-router-dom';

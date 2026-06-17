@@ -1,4 +1,4 @@
-import { Heart, Scale, Check, X, Sparkles, Info } from 'lucide-react';
+import { Heart, Scale, Check, Sparkles, Info } from 'lucide-react';
 import { Product, CATEGORY_LABELS, CLEANING_LABELS } from '@/types';
 import { useAppStore } from '@/store/useAppStore';
 import { cn } from '@/lib/utils';

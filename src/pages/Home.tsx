@@ -6,7 +6,7 @@ import { useAppStore } from '@/store/useAppStore';
 import { getProductsByCategory } from '@/data/products';
 
 export default function Home() {
-  const { currentCategory, compareList } = useAppStore();
+  const { currentCategory } = useAppStore();
   const products = getProductsByCategory(currentCategory);
 
   return (

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Printer, ShoppingCart, X, Download, Check } from 'lucide-react';
+import { Printer, ShoppingCart, X, Download, Check, AlertCircle } from 'lucide-react';
 import { Product } from '@/types';
 import { cn } from '@/lib/utils';
 
@@ -10,18 +10,28 @@ interface ShoppingListProps {
 export default function ShoppingList({ products }: ShoppingListProps) {
   const [showModal, setShowModal] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
 
   const totalPrice = products.reduce((sum, p) => sum + p.price, 0);
 
-  const handleCopy = () => {
+  const handleCopy = async () => {
     const text = products.map(
       (p, i) => `${i + 1}. ${p.name} - ¥${p.price}`
     ).join('\n') + `\n\n总计: ¥${totalPrice}`;
 
-    navigator.clipboard.writeText(text).then(() => {
+    try {
+      if (!navigator.clipboard) {
+        throw new Error('Clipboard API not available');
+      }
+      await navigator.clipboard.writeText(text);
+      setCopyError(false);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    });
+    } catch (err) {
+      setCopied(false);
+      setCopyError(true);
+      setTimeout(() => setCopyError(false), 3000);
+    }
   };
 
   const handlePrint = () => {
@@ -58,12 +68,38 @@ export default function ShoppingList({ products }: ShoppingListProps) {
           </button>
           <button
             onClick={handleCopy}
-            className="px-4 py-2.5 bg-white/20 hover:bg-white/30 backdrop-blur-sm rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2"
+            className={cn(
+              "px-4 py-2.5 backdrop-blur-sm rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2",
+              copyError
+                ? "bg-red-500/30 hover:bg-red-500/40"
+                : "bg-white/20 hover:bg-white/30"
+            )}
           >
-            {copied ? <Check className="w-4 h-4" /> : <Download className="w-4 h-4" />}
-            {copied ? '已复制' : '复制'}
+            {copyError ? (
+              <>
+                <AlertCircle className="w-4 h-4" />
+                复制失败
+              </>
+            ) : copied ? (
+              <>
+                <Check className="w-4 h-4" />
+                已复制
+              </>
+            ) : (
+              <>
+                <Download className="w-4 h-4" />
+                复制
+              </>
+            )}
           </button>
         </div>
+
+        {copyError && (
+          <div className="mt-3 p-2 bg-red-500/20 rounded-lg text-sm text-red-100 flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 flex-shrink-0" />
+            <span>复制失败，请手动选择文本复制</span>
+          </div>
+        )}
       </div>
 
       {showModal && (

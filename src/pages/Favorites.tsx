@@ -1,4 +1,5 @@
 import { Heart, ShoppingCart } from 'lucide-react';
+import { Product } from '@/types';
 import FavoriteList from '@/components/FavoriteList';
 import ShoppingList from '@/components/ShoppingList';
 import { useAppStore } from '@/store/useAppStore';
@@ -6,7 +7,9 @@ import { getProductById } from '@/data/products';
 
 export default function Favorites() {
   const { favorites } = useAppStore();
-  const products = favorites.map(id => getProductById(id)).filter(Boolean) as any[];
+  const products = favorites
+    .map(id => getProductById(id))
+    .filter((p): p is Product => p !== undefined);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-orange-50/30">

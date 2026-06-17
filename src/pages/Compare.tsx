@@ -1,5 +1,6 @@
+import { Product } from '@/types';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Scale, AlertCircle, Sparkles, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Scale, AlertCircle, Sparkles } from 'lucide-react';
 import CompareTable from '@/components/CompareTable';
 import SellingPointsSection from '@/components/SellingPointsSection';
 import RealSpecsSection from '@/components/RealSpecsSection';
@@ -11,7 +12,9 @@ export default function Compare() {
   const navigate = useNavigate();
   const { compareList } = useAppStore();
 
-  const products = compareList.map(id => getProductById(id)).filter(Boolean) as any[];
+  const products = compareList
+    .map(id => getProductById(id))
+    .filter((p): p is Product => p !== undefined);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-teal-50/30 pb-32">
